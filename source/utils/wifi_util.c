@@ -1522,8 +1522,11 @@ BOOL is_vap_mesh_sta(wifi_platform_property_t *wifi_prop, UINT ap_index)
     wifi_interface_name_idex_map_t* vap_prop;
 
     if ((vap_prop = GET_VAP_INDEX_PROPERTY(wifi_prop, ap_index)) == NULL) {
+        wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d: FALSE ap_index = %d\n", __FUNCTION__, __LINE__, ap_index);
         return FALSE;
     }
+
+    wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d: TRUE ap_index = %d, vap_name = %s\n", __FUNCTION__, __LINE__, ap_index, vap_prop->vap_name);
 
     return (strncmp((char *)&vap_prop->vap_name[0], "mesh_sta", strlen("mesh_sta"))) ? FALSE :TRUE;
 }
