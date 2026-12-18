@@ -44,7 +44,7 @@ static void checkComponentHealthStatus(char *compName, char *dbusPath, char *sta
     size_t status_len, int *retStatus);
 static void waitForEthAgentComponentReady();
 static int check_ethernet_wan_status();
-static void *handle_parodus(void *arg);
+static void *handle_parodus();
 
 #define CCSP_AGENT_WEBPA_SUBSYSTEM "eRT."
 

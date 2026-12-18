@@ -24,7 +24,7 @@
 #include <errno.h>
 #include <unistd.h>
 
-void wifi_misc_init(wifi_misc_t *misc);
+void wifi_misc_init();
 sem_t *sem;
 
 int ext_sysevent_open(char *ip, unsigned short port, int version, char *id, unsigned int *token)
