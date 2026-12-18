@@ -2111,9 +2111,12 @@ bool check_wifi_csa_sched_timeout_active_status(wifi_ctrl_t *l_ctrl)
 
     for (index = 0; index < getNumberRadios(); index++) {
         if (sched_id->wifi_csa_sched_handler_id[index] != 0) {
+            wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - wifi_csa_sched_handler_id[%d] is active\n", __func__, __LINE__, index);
             return true;
         }
     }
+
+    wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - No active wifi_csa_sched_handler_id\n", __func__, __LINE__);
 
     return false;
 }
@@ -2125,10 +2128,12 @@ bool check_wifi_radio_sched_timeout_active_status(wifi_ctrl_t *l_ctrl)
 
     for (index = 0; index < getNumberRadios(); index++) {
         if (sched_id->wifi_radio_sched_handler_id[index] != 0) {
+            wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - wifi_radio_sched_handler_id[%d] is active\n", __func__, __LINE__, index);
             return true;
         }
     }
 
+    wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - No active wifi_radio_sched_handler_id\n", __func__, __LINE__);
     return false;
 }
 

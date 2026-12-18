@@ -492,6 +492,7 @@ int webconfig_analyze_pending_states(wifi_ctrl_t *ctrl)
 
     wifi_mgr_t *mgr = get_wifimgr_obj();
     if ((ctrl->webconfig_state & CTRL_WEBCONFIG_STATE_MASK) == 0) {
+        wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - no pending subdoc status\r\n", __func__, __LINE__);
         return RETURN_OK;
     }
 
@@ -507,8 +508,11 @@ int webconfig_analyze_pending_states(wifi_ctrl_t *ctrl)
     // this may move to scheduler task
     switch ((ctrl->webconfig_state & pending_state)) {
         case ctrl_webconfig_state_radio_cfg_rsp_pending:
+            wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - radio_cfg_rsp_pending: pending subdoc status:0x%x pending_state:0x%x\r\n", __func__,
+                                                        __LINE__, ctrl->webconfig_state, pending_state);
             if (check_wifi_radio_sched_timeout_active_status(ctrl) == false &&
                 check_wifi_csa_sched_timeout_active_status(ctrl) == false) {
+                    wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - sending radio subdoc status\n", __func__, __LINE__);
                 type = webconfig_subdoc_type_radio;
                 webconfig_send_radio_subdoc_status(ctrl, type);
             } else {
@@ -576,10 +580,14 @@ int webconfig_analyze_pending_states(wifi_ctrl_t *ctrl)
             }
         break;
         case ctrl_webconfig_state_vap_mesh_backhaul_sta_cfg_rsp_pending:
+            wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - vap_mesh_backhaul_sta_cfg_rsp_pending: pending subdoc status:0x%x pending_state:0x%x\r\n", __func__,
+                                                        __LINE__, ctrl->webconfig_state, pending_state);
             if (check_wifi_vap_sched_timeout_active_status(ctrl, isVapSTAMesh) == false) {
+                wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - sending vap mesh backhaul sta status. timeout\r\n", __func__, __LINE__);
                 type = webconfig_subdoc_type_mesh_backhaul_sta;
                 webconfig_send_vap_subdoc_status(ctrl, type);
             } else {
+                wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - vap mesh backhaul sta RETURN_OK\r\n", __func__, __LINE__);
                 return RETURN_OK;
             }
         break;
