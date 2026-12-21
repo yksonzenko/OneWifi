@@ -2209,10 +2209,23 @@ bool check_wifi_radio_sched_timeout_active_status_of_radio_index(wifi_ctrl_t *l_
 bool check_wifi_vap_sched_timeout_active_status(wifi_ctrl_t *l_ctrl, BOOL (*cb)(UINT apIndex))
 {
     unsigned int index = 0;
+    unsigned int handler_index = 0;
     wifi_scheduler_id_t  *sched_id = &l_ctrl->wifi_sched_id;
+    wifi_mgr_t *mgr = get_wifimgr_obj();
 
     for (index = 0; index < getTotalNumberVAPs(); index++) {
-        if (cb(index) != FALSE && sched_id->wifi_vap_sched_handler_id[index] != 0) {
+        if (cb(index) == FALSE) {
+            wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - cb() returned FALSE for vap_index:%d\n", __func__, __LINE__, index);
+            continue;
+        }
+
+        /* cb() expects the raw/configured vap_index, but wifi_vap_sched_handler_id[]
+         * is stored/cleared using the VAP's position in interface_map[] (handler_index),
+         * which can differ from the raw vap_index. Convert before indexing. */
+        VAP_ARRAY_INDEX(handler_index, mgr->hal_cap, index);
+
+        wifi_util_dbg_print(WIFI_CTRL, "===>>> %s:%d - Checking wifi_vap_sched_handler_id[%d] (vap_index:%d)\n", __func__, __LINE__, handler_index, index);
+        if (sched_id->wifi_vap_sched_handler_id[handler_index] != 0) {
             return true;
         }
     }
